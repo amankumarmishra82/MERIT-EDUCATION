@@ -91,7 +91,7 @@ test.after(async () => {
 });
 
 test('1. Public signup, direct login, forgot/reset password, and logout', async () => {
-  const email = `student_${Date.now()}@test.merit.local`;
+  const email = `student_${Date.now()}@test.easyenglish.local`;
   const signupRes = await fetch(`${baseUrl}/api/auth/signup`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
@@ -111,7 +111,7 @@ test('1. Public signup, direct login, forgot/reset password, and logout', async 
 
   // Direct login succeeds immediately without email verification
   const cookie = await loginAs(email, 'Password123!');
-  assert.ok(cookie.includes('merit_auth='));
+  assert.ok(cookie.includes('easyenglish_auth='));
 
   // /me returns user
   const meRes = await fetch(`${baseUrl}/api/auth/me`, { headers: { Cookie: cookie } });
@@ -144,9 +144,9 @@ test('1. Public signup, direct login, forgot/reset password, and logout', async 
 });
 
 test('2. Role-Based Access Control (Student vs Teacher Admin vs Owner Admin)', async () => {
-  const student = await createTempUser('STUDENT', `stu_rbac_${Date.now()}@test.merit.local`);
-  const teacher = await createTempUser('TEACHER_ADMIN', `tea_rbac_${Date.now()}@test.merit.local`);
-  const owner = await createTempUser('OWNER_ADMIN', `own_rbac_${Date.now()}@test.merit.local`);
+  const student = await createTempUser('STUDENT', `stu_rbac_${Date.now()}@test.easyenglish.local`);
+  const teacher = await createTempUser('TEACHER_ADMIN', `tea_rbac_${Date.now()}@test.easyenglish.local`);
+  const owner = await createTempUser('OWNER_ADMIN', `own_rbac_${Date.now()}@test.easyenglish.local`);
 
   const studentCookie = await loginAs(student.email);
   const teacherCookie = await loginAs(teacher.email);
@@ -183,8 +183,8 @@ test('2. Role-Based Access Control (Student vs Teacher Admin vs Owner Admin)', a
 });
 
 test('3. PDF Upload validation, private storage isolation, sample preview vs full access', async () => {
-  const teacher = await createTempUser('TEACHER_ADMIN', `tea_pdf_${Date.now()}@test.merit.local`);
-  const student = await createTempUser('STUDENT', `stu_pdf_${Date.now()}@test.merit.local`);
+  const teacher = await createTempUser('TEACHER_ADMIN', `tea_pdf_${Date.now()}@test.easyenglish.local`);
+  const student = await createTempUser('STUDENT', `stu_pdf_${Date.now()}@test.easyenglish.local`);
   const teacherCookie = await loginAs(teacher.email);
   const studentCookie = await loginAs(student.email);
 
@@ -265,8 +265,8 @@ test('3. PDF Upload validation, private storage isolation, sample preview vs ful
 });
 
 test('4. Quiz answer key protection, refresh recovery, and server-side scoring', async () => {
-  const teacher = await createTempUser('TEACHER_ADMIN', `tea_quiz_${Date.now()}@test.merit.local`);
-  const student = await createTempUser('STUDENT', `stu_quiz_${Date.now()}@test.merit.local`);
+  const teacher = await createTempUser('TEACHER_ADMIN', `tea_quiz_${Date.now()}@test.easyenglish.local`);
+  const student = await createTempUser('STUDENT', `stu_quiz_${Date.now()}@test.easyenglish.local`);
   const teacherCookie = await loginAs(teacher.email);
   const studentCookie = await loginAs(student.email);
 

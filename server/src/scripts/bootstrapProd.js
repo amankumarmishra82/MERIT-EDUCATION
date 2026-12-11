@@ -27,7 +27,7 @@ async function bootstrap() {
 
   await prisma.user.create({
     data: {
-      fullName: process.env.OWNER_ADMIN_NAME || 'Merit Owner',
+      fullName: process.env.OWNER_ADMIN_NAME || 'EasyEnglish Owner',
       email: ownerEmail.trim().toLowerCase(),
       passwordHash: ownerHash,
       role: 'OWNER_ADMIN',

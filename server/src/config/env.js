@@ -42,6 +42,7 @@ export const env = {
     new Set([
       ...clientUrls,
       appUrl,
+      'https://easyenglish-edu.vercel.app',
       'https://merit-education-ten.vercel.app',
       'http://localhost:5173',
       'http://127.0.0.1:5173',
@@ -52,9 +53,9 @@ export const env = {
     ])
   ),
   JWT_SECRET:
-    process.env.JWT_SECRET || 'merit_dev_only_jwt_secret_replace_before_production_deployment',
+    process.env.JWT_SECRET || 'easyenglish_dev_only_jwt_secret_replace_before_production_deployment',
   COOKIE_SECRET:
-    process.env.COOKIE_SECRET || 'merit_dev_only_cookie_secret_replace_before_production',
+    process.env.COOKIE_SECRET || 'easyenglish_dev_only_cookie_secret_replace_before_production',
   COOKIE_SECURE: process.env.COOKIE_SECURE === 'true' || process.env.NODE_ENV === 'production',
   COOKIE_SAMESITE: process.env.COOKIE_SAMESITE || 'lax',
   SMTP_HOST: process.env.SMTP_HOST || '',

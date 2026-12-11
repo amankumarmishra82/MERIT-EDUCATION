@@ -173,91 +173,106 @@ async function seed() {
     console.log('Seeded initial announcements.');
   }
 
-  // Seed initial Materials (with real valid generated PDF files) if none exist
+  // Update legacy announcement text if it still mentions Merit Education
+  await prisma.announcement.updateMany({
+    where: {
+      description:
+        'Students can preview sample PDFs directly on Merit Education and register for a free account to download complete study materials.',
+    },
+    data: {
+      description:
+        'Students can preview sample PDFs directly on EasyEnglish and register for a free account to download complete study materials.',
+    },
+  });
+
+  // Seed or refresh the 3 initial sample Materials (with EasyEnglish PDF header)
+  const grammarCat = await prisma.category.findUnique({ where: { slug: 'english-grammar' } });
+  const spokenCat = await prisma.category.findUnique({ where: { slug: 'spoken-english' } });
+  const vocabCat = await prisma.category.findUnique({ where: { slug: 'vocabulary' } });
+
+  const sampleDocs = [
+    {
+      title: 'Complete English Tenses Quick Reference Guide',
+      slug: 'complete-english-tenses-quick-reference-guide',
+      description:
+        'Clear rules, sentence structures (Affirmative, Negative, Interrogative), and examples for all 12 English tenses.',
+      category: grammarCat,
+      folder: 'grammar',
+      lines: [
+        '1. Present Simple: Subject + V1 (s/es) + Object (e.g., She speaks English clearly.)',
+        '2. Present Continuous: Subject + is/am/are + V1+ing + Object',
+        '3. Present Perfect: Subject + has/have + V3 + Object',
+        '4. Past Simple: Subject + V2 + Object (e.g., He practiced vocabulary yesterday.)',
+        '5. Future Simple: Subject + will/shall + V1 + Object',
+      ],
+      pages: 3,
+    },
+    {
+      title: 'Daily Use Spoken English Sentences (Part 1)',
+      slug: 'daily-use-spoken-english-sentences-part-1',
+      description:
+        'Essential everyday expressions for classroom, home, and polite conversation practice.',
+      category: spokenCat,
+      folder: 'spoken-english',
+      lines: [
+        '1. Could you please repeat that? — Polite request during conversation.',
+        '2. I am working on improving my fluency every day.',
+        '3. Let us discuss this topic step by step.',
+        '4. Please speak a little slower so I can follow clearly.',
+        '5. Consistency is the key to confident communication.',
+      ],
+      pages: 2,
+    },
+    {
+      title: 'High-Frequency Vocabulary & Synonyms Workbook',
+      slug: 'high-frequency-vocabulary-synonyms-workbook',
+      description:
+        'Curated everyday and exam-ready English vocabulary words with clear meanings and usage examples.',
+      category: vocabCat,
+      folder: 'vocabulary',
+      lines: [
+        '1. Articulate (adj.) — Able to express ideas clearly and effectively.',
+        '2. Diligent (adj.) — Showing steady care and effort in studies.',
+        '3. Concise (adj.) — Giving clear information in few words.',
+        '4. Resilient (adj.) — Able to recover quickly from difficulties.',
+        '5. Pragmatic (adj.) — Dealing with things sensibly and realistically.',
+      ],
+      pages: 2,
+    },
+  ];
+
   const existingMatCount = await prisma.material.count();
-  if (existingMatCount === 0) {
-    const grammarCat = await prisma.category.findUnique({ where: { slug: 'english-grammar' } });
-    const spokenCat = await prisma.category.findUnique({ where: { slug: 'spoken-english' } });
-    const vocabCat = await prisma.category.findUnique({ where: { slug: 'vocabulary' } });
+  for (const item of sampleDocs) {
+    if (!item.category) continue;
+    const existingMat = await prisma.material.findUnique({ where: { slug: item.slug } });
+    if (existingMatCount > 0 && !existingMat) continue;
 
-    const sampleDocs = [
-      {
-        title: 'Complete English Tenses Quick Reference Guide',
-        slug: 'complete-english-tenses-quick-reference-guide',
-        description:
-          'Clear rules, sentence structures (Affirmative, Negative, Interrogative), and examples for all 12 English tenses.',
-        category: grammarCat,
-        folder: 'grammar',
-        lines: [
-          '1. Present Simple: Subject + V1 (s/es) + Object (e.g., She speaks English clearly.)',
-          '2. Present Continuous: Subject + is/am/are + V1+ing + Object',
-          '3. Present Perfect: Subject + has/have + V3 + Object',
-          '4. Past Simple: Subject + V2 + Object (e.g., He practiced vocabulary yesterday.)',
-          '5. Future Simple: Subject + will/shall + V1 + Object',
-        ],
-        pages: 3,
-      },
-      {
-        title: 'Daily Use Spoken English Sentences (Part 1)',
-        slug: 'daily-use-spoken-english-sentences-part-1',
-        description:
-          'Essential everyday expressions for classroom, home, and polite conversation practice.',
-        category: spokenCat,
-        folder: 'spoken-english',
-        lines: [
-          '1. Could you please repeat that? — Polite request during conversation.',
-          '2. I am working on improving my fluency every day.',
-          '3. Let us discuss this topic step by step.',
-          '4. Please speak a little slower so I can follow clearly.',
-          '5. Consistency is the key to confident communication.',
-        ],
-        pages: 2,
-      },
-      {
-        title: 'High-Frequency Vocabulary & Synonyms Workbook',
-        slug: 'high-frequency-vocabulary-synonyms-workbook',
-        description:
-          'Curated everyday and exam-ready English vocabulary words with clear meanings and usage examples.',
-        category: vocabCat,
-        folder: 'vocabulary',
-        lines: [
-          '1. Articulate (adj.) — Able to express ideas clearly and effectively.',
-          '2. Diligent (adj.) — Showing steady care and effort in studies.',
-          '3. Concise (adj.) — Giving clear information in few words.',
-          '4. Resilient (adj.) — Able to recover quickly from difficulties.',
-          '5. Pragmatic (adj.) — Dealing with things sensibly and realistically.',
-        ],
-        pages: 2,
-      },
-    ];
+    const privateDir = path.join(env.PRIVATE_STORAGE, 'pdfs', item.folder);
+    const sampleDir = path.join(env.PUBLIC_STORAGE, 'samples');
+    await fs.mkdir(privateDir, { recursive: true });
+    await fs.mkdir(sampleDir, { recursive: true });
 
-    for (const item of sampleDocs) {
-      if (!item.category) continue;
-      const privateDir = path.join(env.PRIVATE_STORAGE, 'pdfs', item.folder);
-      const sampleDir = path.join(env.PUBLIC_STORAGE, 'samples');
-      await fs.mkdir(privateDir, { recursive: true });
-      await fs.mkdir(sampleDir, { recursive: true });
+    const fullBuffer = await createGeneratedPdf({
+      title: item.title,
+      subtitle: `Category: ${item.category.name} | Complete Study Material`,
+      lines: item.lines,
+      pageCount: item.pages,
+    });
 
-      const fullBuffer = await createGeneratedPdf({
-        title: item.title,
-        subtitle: `Category: ${item.category.name} | Complete Study Material`,
-        lines: item.lines,
-        pageCount: item.pages,
-      });
+    const sampleBuffer = await createGeneratedPdf({
+      title: `${item.title} (Sample)`,
+      subtitle: `Category: ${item.category.name} | Free Sample Preview`,
+      lines: item.lines.slice(0, 3),
+      pageCount: 1,
+    });
 
-      const sampleBuffer = await createGeneratedPdf({
-        title: `${item.title} (Sample)`,
-        subtitle: `Category: ${item.category.name} | Free Sample Preview`,
-        lines: item.lines.slice(0, 3),
-        pageCount: 1,
-      });
+    const privateRel = path.posix.join('pdfs', item.folder, `${item.slug}.pdf`);
+    const sampleRel = path.posix.join('samples', `${item.slug}-sample.pdf`);
 
-      const privateRel = path.posix.join('pdfs', item.folder, `${item.slug}.pdf`);
-      const sampleRel = path.posix.join('samples', `${item.slug}-sample.pdf`);
+    await fs.writeFile(path.join(env.PRIVATE_STORAGE, privateRel), fullBuffer);
+    await fs.writeFile(path.join(env.PUBLIC_STORAGE, sampleRel), sampleBuffer);
 
-      await fs.writeFile(path.join(env.PRIVATE_STORAGE, privateRel), fullBuffer);
-      await fs.writeFile(path.join(env.PUBLIC_STORAGE, sampleRel), sampleBuffer);
-
+    if (!existingMat) {
       await prisma.material.create({
         data: {
           title: item.title,
@@ -273,6 +288,8 @@ async function seed() {
         },
       });
     }
+  }
+  if (existingMatCount === 0) {
     console.log('Seeded sample study materials (with real generated PDFs).');
   }
 

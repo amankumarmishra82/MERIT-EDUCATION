@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# SQLite + Storage Backup Script for MERIT EDUCATION VPS
-APP_DIR="${APP_DIR:-/var/www/merit-education}"
-BACKUP_DIR="${BACKUP_DIR:-/var/backups/merit-education}"
+# SQLite + Storage Backup Script for EasyEnglish VPS
+APP_DIR="${APP_DIR:-/var/www/easyenglish}"
+BACKUP_DIR="${BACKUP_DIR:-/var/backups/easyenglish}"
 DATE=$(date +"%Y-%m-%d_%H-%M-%S")
 
 mkdir -p "$BACKUP_DIR"

@@ -1,8 +1,8 @@
 {
-  "name": "merit-education-root",
+  "name": "easyenglish-root",
   "version": "1.0.0",
   "private": true,
-  "description": "MERIT EDUCATION - Free English Learning & Educational Resource Platform",
+  "description": "EasyEnglish - Free English Learning & Educational Resource Platform",
   "scripts": {
     "dev:server": "npm --prefix server run dev",
     "dev:client": "npm --prefix client run dev",

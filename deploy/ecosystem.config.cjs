@@ -1,7 +1,7 @@
 module.exports = {
   apps: [
     {
-      name: 'merit-education-api',
+      name: 'easyenglish-api',
       cwd: './server',
       script: 'src/server.js',
       instances: 1,

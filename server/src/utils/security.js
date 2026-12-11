@@ -2,7 +2,7 @@ import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
 import { env } from '../config/env.js';
 
-export const AUTH_COOKIE_NAME = 'merit_auth';
+export const AUTH_COOKIE_NAME = 'easyenglish_auth';
 
 export function generateRandomToken() {
   return crypto.randomBytes(32).toString('hex');

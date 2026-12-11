@@ -59,7 +59,7 @@ export function createApp() {
 
   // Healthcheck
   app.get('/api/health', (_req, res) => {
-    res.json({ status: 'ok', service: 'merit-education-api' });
+    res.json({ status: 'ok', service: 'easyenglish-api' });
   });
 
   // API Routes

@@ -899,7 +899,21 @@ export async function deleteAdmin(req, res, next) {
       return res.status(404).json({ message: 'Administrator account not found.' });
     }
 
-    await prisma.user.delete({ where: { id: targetId } });
+    await prisma.$transaction(async (tx) => {
+      await tx.material.updateMany({
+        where: { uploadedBy: targetId },
+        data: { uploadedBy: req.user.id },
+      });
+      await tx.announcement.updateMany({
+        where: { createdBy: targetId },
+        data: { createdBy: req.user.id },
+      });
+      await tx.quiz.updateMany({
+        where: { createdBy: targetId },
+        data: { createdBy: req.user.id },
+      });
+      await tx.user.delete({ where: { id: targetId } });
+    });
     return res.json({ message: 'Administrator removed.' });
   } catch (err) {
     return next(err);
