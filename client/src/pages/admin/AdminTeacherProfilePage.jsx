@@ -45,7 +45,7 @@ export function AdminTeacherProfilePage() {
       if (photoFile) {
         fd.append('image', photoFile);
       }
-      const res = await api.put('/admin/teacher-profile', fd);
+      const res = await api.upload('/admin/teacher-profile', fd, 'PUT');
       if (res.profile) setForm((prev) => ({ ...prev, ...res.profile }));
       setPhotoFile(null);
       await refreshSettings();

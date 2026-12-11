@@ -1,15 +1,33 @@
 import { prisma } from '../config/db.js';
 import { AUTH_COOKIE_NAME, verifyAuthToken } from '../utils/security.js';
 
+const UPLOAD_ROUTE_PATTERN =
+  /^\/api\/admin\/(materials(\/\d+)?|teacher-profile|quizzes\/\d+\/questions|questions\/\d+)$/;
+
 export async function attachUser(req, _res, next) {
   try {
-    const token = req.cookies?.[AUTH_COOKIE_NAME];
+    let token = req.cookies?.[AUTH_COOKIE_NAME];
+    let usingUploadBearer = false;
+
+    if (!token) {
+      const authHeader = req.get('authorization') || '';
+      if (authHeader.startsWith('Bearer ') && UPLOAD_ROUTE_PATTERN.test(req.path)) {
+        token = authHeader.slice(7).trim();
+        usingUploadBearer = true;
+      }
+    }
+
     if (!token) {
       req.user = null;
       return next();
     }
 
     const decoded = verifyAuthToken(token);
+    if (usingUploadBearer && decoded.purpose !== 'admin-upload') {
+      req.user = null;
+      return next();
+    }
+
     const user = await prisma.user.findUnique({
       where: { id: Number(decoded.sub) },
       select: {

@@ -9,6 +9,9 @@ const router = Router();
 // All admin routes require OWNER_ADMIN or TEACHER_ADMIN
 router.use(requireAdmin);
 
+// Short-lived direct upload token (bypasses edge proxy body-size limits for 20 MB PDFs)
+router.post('/upload-token', adminController.issueUploadToken);
+
 // Dashboard & Analytics
 router.get('/dashboard', adminController.getAdminDashboard);
 router.get('/analytics', adminController.getAnalytics);

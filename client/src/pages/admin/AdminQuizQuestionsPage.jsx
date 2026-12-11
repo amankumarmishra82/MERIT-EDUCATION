@@ -75,9 +75,9 @@ export function AdminQuizQuestionsPage() {
       if (imageFile) fd.append('image', imageFile);
 
       if (editingId) {
-        await api.put(`/admin/questions/${editingId}`, fd);
+        await api.upload(`/admin/questions/${editingId}`, fd, 'PUT');
       } else {
-        await api.post(`/admin/quizzes/${id}/questions`, fd);
+        await api.upload(`/admin/quizzes/${id}/questions`, fd, 'POST');
       }
 
       setEditingId(null);

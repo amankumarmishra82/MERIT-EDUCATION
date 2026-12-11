@@ -1,7 +1,7 @@
 import bcrypt from 'bcryptjs';
 import { prisma } from '../config/db.js';
 import { env } from '../config/env.js';
-import { slugify } from '../utils/security.js';
+import { signUploadToken, slugify } from '../utils/security.js';
 import {
   deleteStoredFile,
   savePrivatePdf,
@@ -14,7 +14,11 @@ import {
   quizSchema,
 } from '../validators/schemas.js';
 
-// ================= DASHBOARD & ANALYTICS =================
+// ================= UPLOAD TOKEN & DASHBOARD =================
+
+export function issueUploadToken(req, res) {
+  return res.json({ uploadToken: signUploadToken(req.user) });
+}
 
 export async function getAdminDashboard(_req, res, next) {
   try {

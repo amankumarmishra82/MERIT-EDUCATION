@@ -262,6 +262,37 @@ test('3. PDF Upload validation, private storage isolation, sample preview vs ful
   });
   const dlData = await dlRes.json();
   assert.ok(dlData.downloads.some((d) => d.materialId === matId));
+
+  // Verify short-lived upload-token Bearer upload (used for direct large PDF upload bypassing edge proxy)
+  const tokRes = await fetch(`${baseUrl}/api/admin/upload-token`, {
+    method: 'POST',
+    headers: { Cookie: teacherCookie, 'X-Requested-With': 'XMLHttpRequest' },
+  });
+  assert.equal(tokRes.status, 200);
+  const { uploadToken } = await tokRes.json();
+  assert.ok(uploadToken);
+
+  const directForm = new FormData();
+  directForm.append('title', 'Direct Bearer Upload Test PDF');
+  directForm.append('description', 'Uploaded using short-lived upload token.');
+  directForm.append('categoryId', String(testCategoryId));
+  directForm.append('status', 'PUBLISHED');
+  directForm.append('originalPdf', new Blob([fullBytes], { type: 'application/pdf' }), 'direct-full.pdf');
+
+  const directRes = await fetch(`${baseUrl}/api/admin/materials`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${uploadToken}`, 'X-Requested-With': 'XMLHttpRequest' },
+    body: directForm,
+  });
+  assert.equal(directRes.status, 201);
+  const directData = await directRes.json();
+  createdMaterialIds.push(directData.material.id);
+
+  // Upload token MUST NOT grant access to non-upload admin routes
+  const forbiddenRoute = await fetch(`${baseUrl}/api/admin/dashboard`, {
+    headers: { Authorization: `Bearer ${uploadToken}` },
+  });
+  assert.equal(forbiddenRoute.status, 401);
 });
 
 test('4. Quiz answer key protection, refresh recovery, and server-side scoring', async () => {

@@ -79,9 +79,9 @@ export function AdminMaterialFormPage() {
       if (thumbnail) fd.append('thumbnail', thumbnail);
 
       if (isEdit) {
-        await api.put(`/admin/materials/${id}`, fd);
+        await api.upload(`/admin/materials/${id}`, fd, 'PUT');
       } else {
-        await api.post('/admin/materials', fd);
+        await api.upload('/admin/materials', fd, 'POST');
       }
       navigate('/admin/materials');
     } catch (err) {

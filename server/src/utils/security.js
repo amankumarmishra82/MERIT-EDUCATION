@@ -23,6 +23,18 @@ export function signAuthToken(user) {
   );
 }
 
+export function signUploadToken(user) {
+  return jwt.sign(
+    {
+      sub: user.id,
+      role: user.role,
+      purpose: 'admin-upload',
+    },
+    env.JWT_SECRET,
+    { expiresIn: '5m' }
+  );
+}
+
 export function verifyAuthToken(token) {
   return jwt.verify(token, env.JWT_SECRET);
 }

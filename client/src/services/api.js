@@ -74,4 +74,18 @@ export const api = {
   put: (endpoint, body, options) => request(endpoint, { ...options, method: 'PUT', body }),
   patch: (endpoint, body, options) => request(endpoint, { ...options, method: 'PATCH', body }),
   delete: (endpoint, options) => request(endpoint, { ...options, method: 'DELETE' }),
+  upload: async (endpoint, formData, method = 'POST') => {
+    const directBase = (import.meta.env.VITE_UPLOAD_BASE_URL || '').replace(/\/$/, '');
+    if (directBase) {
+      const tokenRes = await request('/admin/upload-token', { method: 'POST', body: {} });
+      return request(`${directBase}/api${endpoint}`, {
+        method,
+        body: formData,
+        headers: {
+          Authorization: `Bearer ${tokenRes.uploadToken}`,
+        },
+      });
+    }
+    return request(endpoint, { method, body: formData });
+  },
 };
