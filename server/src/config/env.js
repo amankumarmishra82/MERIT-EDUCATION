@@ -21,16 +21,42 @@ if (fs.existsSync(serverEnvPath)) {
   dotenv.config();
 }
 
+const storageRoot = process.env.STORAGE_ROOT
+  ? path.resolve(process.env.STORAGE_ROOT)
+  : path.join(serverRoot, 'storage');
+
+const clientUrls = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((u) => u.trim())
+  .filter(Boolean);
+
+const port = Number(process.env.PORT) || 5000;
+const appUrl = process.env.APP_URL || clientUrls[0] || 'http://localhost:5173';
+
 export const env = {
   NODE_ENV: process.env.NODE_ENV || 'development',
-  PORT: Number(process.env.PORT) || 5000,
-  CLIENT_URL: process.env.CLIENT_URL || 'http://localhost:5173',
-  APP_URL: process.env.APP_URL || process.env.CLIENT_URL || 'http://localhost:5173',
+  PORT: port,
+  CLIENT_URL: clientUrls[0] || 'http://localhost:5173',
+  APP_URL: appUrl,
+  ALLOWED_ORIGINS: Array.from(
+    new Set([
+      ...clientUrls,
+      appUrl,
+      'https://merit-education-ten.vercel.app',
+      'http://localhost:5173',
+      'http://127.0.0.1:5173',
+      'http://localhost:5174',
+      'http://127.0.0.1:5174',
+      `http://localhost:${port}`,
+      `http://127.0.0.1:${port}`,
+    ])
+  ),
   JWT_SECRET:
     process.env.JWT_SECRET || 'merit_dev_only_jwt_secret_replace_before_production_deployment',
   COOKIE_SECRET:
     process.env.COOKIE_SECRET || 'merit_dev_only_cookie_secret_replace_before_production',
   COOKIE_SECURE: process.env.COOKIE_SECURE === 'true' || process.env.NODE_ENV === 'production',
+  COOKIE_SAMESITE: process.env.COOKIE_SAMESITE || 'lax',
   SMTP_HOST: process.env.SMTP_HOST || '',
   SMTP_PORT: Number(process.env.SMTP_PORT) || 587,
   SMTP_SECURE: process.env.SMTP_SECURE === 'true',
@@ -39,7 +65,7 @@ export const env = {
   SMTP_FROM: process.env.SMTP_FROM || 'Merit Education <no-reply@meriteducation.in>',
   MAX_PDF_SIZE_MB: Number(process.env.MAX_PDF_SIZE_MB) || 20,
   MAX_IMAGE_SIZE_MB: Number(process.env.MAX_IMAGE_SIZE_MB) || 5,
-  STORAGE_ROOT: path.join(serverRoot, 'storage'),
-  PRIVATE_STORAGE: path.join(serverRoot, 'storage', 'private'),
-  PUBLIC_STORAGE: path.join(serverRoot, 'storage', 'public'),
+  STORAGE_ROOT: storageRoot,
+  PRIVATE_STORAGE: path.join(storageRoot, 'private'),
+  PUBLIC_STORAGE: path.join(storageRoot, 'public'),
 };

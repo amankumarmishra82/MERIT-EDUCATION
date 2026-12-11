@@ -161,7 +161,7 @@ export async function login(req, res, next) {
 export function logout(_req, res) {
   res.clearCookie(AUTH_COOKIE_NAME, {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: env.COOKIE_SAMESITE,
     secure: env.COOKIE_SECURE,
     path: '/',
   });

@@ -30,7 +30,7 @@ export function verifyAuthToken(token) {
 export function getAuthCookieOptions() {
   return {
     httpOnly: true,
-    sameSite: 'lax',
+    sameSite: env.COOKIE_SAMESITE,
     secure: env.COOKIE_SECURE,
     path: '/',
     maxAge: 7 * 24 * 60 * 60 * 1000,

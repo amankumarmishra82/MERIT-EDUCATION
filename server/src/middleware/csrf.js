@@ -7,18 +7,9 @@ export function csrfProtection(req, res, next) {
     return next();
   }
 
-  // Verify Origin / Referer if provided
+  // Verify Origin if provided
   const origin = req.get('origin');
-  const allowedOrigins = new Set([
-    env.CLIENT_URL,
-    env.APP_URL,
-    'http://localhost:5173',
-    'http://127.0.0.1:5173',
-    'http://localhost:5174',
-    'http://127.0.0.1:5174',
-    `http://localhost:${env.PORT}`,
-    `http://127.0.0.1:${env.PORT}`,
-  ]);
+  const allowedOrigins = new Set(env.ALLOWED_ORIGINS);
 
   if (origin && !allowedOrigins.has(origin)) {
     return res.status(403).json({ message: 'Cross-origin request blocked.' });
