@@ -43,11 +43,11 @@ export async function sendVerificationEmail(user, rawToken) {
 
   const result = await sendEmail({
     to: user.email,
-    subject: 'Verify your MERIT EDUCATION account',
-    text: `Hello ${user.fullName},\n\nWelcome to MERIT EDUCATION! Please verify your email address by visiting:\n${fullLink}\n\nThis link expires in 24 hours.\n`,
+    subject: 'Verify your EasyEnglish account',
+    text: `Hello ${user.fullName},\n\nWelcome to EasyEnglish! Please verify your email address by visiting:\n${fullLink}\n\nThis link expires in 24 hours.\n`,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; color: #172554;">
-        <h2 style="color: #102D59;">Welcome to MERIT EDUCATION</h2>
+        <h2 style="color: #102D59;">Welcome to EasyEnglish</h2>
         <p>Hello <strong>${user.fullName}</strong>,</p>
         <p>Thank you for registering for a free student account. Please verify your email address to activate your account:</p>
         <p style="margin: 24px 0;">
@@ -70,13 +70,13 @@ export async function sendPasswordResetEmail(user, rawToken) {
 
   const result = await sendEmail({
     to: user.email,
-    subject: 'Reset your MERIT EDUCATION password',
+    subject: 'Reset your EasyEnglish password',
     text: `Hello ${user.fullName},\n\nReset your password using the following link (valid for 1 hour):\n${fullLink}\n`,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 560px; margin: 0 auto; color: #172554;">
         <h2 style="color: #102D59;">Password Reset Request</h2>
         <p>Hello <strong>${user.fullName}</strong>,</p>
-        <p>Click the button below to set a new password for your MERIT EDUCATION account:</p>
+        <p>Click the button below to set a new password for your EasyEnglish account:</p>
         <p style="margin: 24px 0;">
           <a href="${fullLink}" style="background: #102D59; color: #ffffff; padding: 12px 20px; text-decoration: none; border-radius: 8px; font-weight: bold;">
             Reset Password

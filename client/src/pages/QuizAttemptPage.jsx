@@ -49,7 +49,7 @@ export function QuizAttemptPage() {
 
   usePageMeta({
     title: quiz ? `Attempting: ${quiz.title}` : 'Online Quiz',
-    description: 'Interactive online examination at MERIT EDUCATION.',
+    description: 'Interactive online examination at EasyEnglish.',
   });
 
   // Start or resume quiz on mount

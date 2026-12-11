@@ -22,7 +22,7 @@ export function MaterialsPage() {
   usePageMeta({
     title: 'Free English Study Materials & PDFs',
     description:
-      'Browse free English grammar notes, spoken English guides, vocabulary PDFs, and practice sets by Naval Sir at MERIT EDUCATION.',
+      'Browse free English grammar notes, spoken English guides, vocabulary PDFs, and practice sets by Naval Sir at EasyEnglish.',
     canonicalPath: '/materials',
   });
 

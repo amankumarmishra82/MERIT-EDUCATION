@@ -16,7 +16,7 @@ export function ResetPasswordPage() {
 
   usePageMeta({
     title: 'Reset Password',
-    description: 'Set a new password for your MERIT EDUCATION account.',
+    description: 'Set a new password for your EasyEnglish account.',
   });
 
   const handleSubmit = async (e) => {

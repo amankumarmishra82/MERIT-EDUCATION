@@ -450,7 +450,7 @@ test('5. Health, SEO routes (robots.txt & sitemap.xml), public settings, contact
   const settingsRes = await fetch(`${baseUrl}/api/settings/public`);
   assert.equal(settingsRes.status, 200);
   const settingsData = await settingsRes.json();
-  assert.equal(settingsData.settings.instituteName, 'MERIT EDUCATION');
+  assert.equal(settingsData.settings.instituteName, 'EasyEnglish');
   assert.equal(settingsData.settings.teacherName, 'Naval Sir');
 
   const spaRes = await fetch(`${baseUrl}/`);

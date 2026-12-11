@@ -14,7 +14,7 @@ export function UpdatesPage() {
   usePageMeta({
     title: 'Important Updates & Announcements',
     description:
-      'Latest educational announcements, batch notices, and new study material updates from MERIT EDUCATION.',
+      'Latest educational announcements, batch notices, and new study material updates from EasyEnglish.',
     canonicalPath: '/updates',
   });
 
@@ -52,7 +52,7 @@ export function UpdatesPage() {
           Important Updates &amp; Notices
         </h1>
         <p className="mt-2 max-w-2xl text-sm text-slate-200 sm:text-base">
-          Stay updated with official notices, new study uploads, and upcoming English practice sessions from MERIT EDUCATION.
+          Stay updated with official notices, new study uploads, and upcoming English practice sessions from EasyEnglish.
         </p>
       </div>
 

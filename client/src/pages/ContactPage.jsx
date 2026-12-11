@@ -11,7 +11,7 @@ export function ContactPage() {
   const [status, setStatus] = useState({ type: '', message: '' });
 
   usePageMeta({
-    title: 'Contact Merit Education',
+    title: 'Contact EasyEnglish',
     description: `Contact ${settings.instituteName} (${settings.teacherName}) at ${settings.address}. Phone: ${settings.phone}.`,
     canonicalPath: '/contact',
   });

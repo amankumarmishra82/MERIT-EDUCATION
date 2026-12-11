@@ -33,7 +33,7 @@ export function MaterialDetailPage() {
 
   usePageMeta({
     title: material ? material.title : 'Study Material',
-    description: material ? material.description : 'Free English learning PDF at MERIT EDUCATION.',
+    description: material ? material.description : 'Free English learning PDF at EasyEnglish.',
     canonicalPath: `/materials/${slug}`,
   });
 
@@ -90,7 +90,7 @@ export function MaterialDetailPage() {
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `${material.slug || 'merit-education-material'}.pdf`;
+      a.download = `${material.slug || 'easyenglish-material'}.pdf`;
       document.body.appendChild(a);
       a.click();
       a.remove();

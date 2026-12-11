@@ -19,7 +19,7 @@ export function SignupPage() {
   usePageMeta({
     title: 'Student Sign Up (Free)',
     description:
-      'Register for a free student account on MERIT EDUCATION to access full English study PDFs and interactive quizzes.',
+      'Register for a free student account on EasyEnglish to access full English study PDFs and interactive quizzes.',
     canonicalPath: '/signup',
   });
 

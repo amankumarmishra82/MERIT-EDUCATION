@@ -67,7 +67,7 @@ export function HomePage() {
   usePageMeta({
     title: `${settings.instituteName} | ${settings.tagline}`,
     description:
-      'Improve Your English. Build Your Confidence. Free English learning PDFs, grammar notes, vocabulary materials, and interactive MCQ quizzes by Naval Sir.',
+      'Improve Your English. Build Your Confidence. Free English learning PDFs, grammar notes, vocabulary materials, and interactive MCQ quizzes by Naval Sir on EasyEnglish.',
     canonicalPath: '/',
   });
 
@@ -359,7 +359,7 @@ export function HomePage() {
               Student-First Learning
             </span>
             <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#102D59] sm:text-3xl">
-              Why Choose Merit Education?
+              Why Choose EasyEnglish?
             </h2>
             <p className="mt-3 text-sm text-[#64748B] sm:text-base">
               Built to make structured English learning accessible and free for every student.
@@ -427,7 +427,7 @@ export function HomePage() {
                 Get In Touch
               </span>
               <h2 className="mt-2 font-heading text-2xl font-extrabold text-[#102D59]">
-                Contact Merit Education
+                Contact {settings.instituteName}
               </h2>
               <div className="mt-5 space-y-4 text-sm text-[#172554]">
                 <div className="flex items-start gap-3">

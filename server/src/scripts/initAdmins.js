@@ -53,7 +53,7 @@ async function run() {
   const rl = readline.createInterface({ input, output });
 
   try {
-    console.log('\n=== MERIT EDUCATION — Administrator Initialization ===\n');
+    console.log('\n=== EasyEnglish — Administrator Initialization ===\n');
 
     const ownerName =
       cli['owner-name'] ||

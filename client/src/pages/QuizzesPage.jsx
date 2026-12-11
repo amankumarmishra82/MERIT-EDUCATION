@@ -19,7 +19,7 @@ export function QuizzesPage() {
   usePageMeta({
     title: 'Free Online English Quizzes',
     description:
-      'Practice English grammar, tenses, vocabulary, prepositions, and comprehension with free timed MCQ quizzes at MERIT EDUCATION.',
+      'Practice English grammar, tenses, vocabulary, prepositions, and comprehension with free timed MCQ quizzes at EasyEnglish.',
     canonicalPath: '/quizzes',
   });
 

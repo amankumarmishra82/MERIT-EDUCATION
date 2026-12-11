@@ -50,7 +50,7 @@ export async function submitContactForm(req, res, next) {
       },
     });
     return res.status(201).json({
-      message: 'Thank you for reaching out! Your message has been received by Merit Education.',
+      message: 'Thank you for reaching out! Your message has been received by EasyEnglish.',
     });
   } catch (err) {
     return next(err);

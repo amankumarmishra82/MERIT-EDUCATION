@@ -19,7 +19,7 @@ for (const dir of requiredDirs) {
 const app = createApp();
 
 const server = app.listen(env.PORT, () => {
-  console.log(`MERIT EDUCATION API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
+  console.log(`EasyEnglish API listening on http://localhost:${env.PORT} (${env.NODE_ENV})`);
 });
 
 async function shutdown(signal) {

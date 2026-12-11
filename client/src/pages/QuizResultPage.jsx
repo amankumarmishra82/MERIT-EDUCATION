@@ -29,7 +29,7 @@ export function QuizResultPage() {
 
   usePageMeta({
     title: result ? `Result: ${result.quiz.title}` : 'Quiz Result',
-    description: 'View your quiz score breakdown and answer explanations at MERIT EDUCATION.',
+    description: 'View your quiz score breakdown and answer explanations at EasyEnglish.',
   });
 
   useEffect(() => {

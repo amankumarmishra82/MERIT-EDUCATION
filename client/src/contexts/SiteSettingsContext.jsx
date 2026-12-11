@@ -2,12 +2,12 @@ import { createContext, useContext, useState, useEffect, useCallback } from 'rea
 import { api } from '../services/api';
 
 const DEFAULT_SETTINGS = {
-  instituteName: 'MERIT EDUCATION',
+  instituteName: 'EasyEnglish',
   tagline: 'Learn Today, Lead Tomorrow',
   teacherName: 'Naval Sir',
   teacherPhotoUrl: '',
   teacherIntro:
-    'Dedicated English educator at Merit Education, guiding students in spoken English, grammar foundations, vocabulary building, and confident communication.',
+    'Dedicated English educator at EasyEnglish, guiding students in spoken English, grammar foundations, vocabulary building, and confident communication.',
   teacherQualifications: '',
   teacherExperience: '',
   teacherPhilosophy:
@@ -15,13 +15,13 @@ const DEFAULT_SETTINGS = {
   teachingSubjects:
     'Spoken English, English Grammar, Vocabulary, Daily Use English Sentences, Reading Practice, Writing Practice, Pronunciation, Personality Development, Communication Skills',
   instituteIntro:
-    'MERIT EDUCATION is a dedicated English learning institute in Dumra, Sitamarhi, committed to providing free, structured, and accessible English study materials and interactive practice quizzes for learners.',
+    'EasyEnglish is a dedicated English learning institute in Dumra, Sitamarhi, committed to providing free, structured, and accessible English study materials and interactive practice quizzes for learners.',
   instituteMission:
     'To empower every student with free access to quality English grammar resources, practical vocabulary, and self-assessment quizzes without financial barriers.',
   address: 'Shanti Nagar, Dumra, Sitamarhi, Bihar, India. Near SBI Bank.',
   phone: '7323939353',
   whatsapp: '7323939353',
-  email: 'contact@meriteducation.in',
+  email: 'contact@easyenglish.in',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Shanti+Nagar+Dumra+Sitamarhi+Bihar',
 };
 

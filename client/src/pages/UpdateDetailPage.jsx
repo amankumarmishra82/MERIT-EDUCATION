@@ -13,7 +13,7 @@ export function UpdateDetailPage() {
 
   usePageMeta({
     title: announcement ? announcement.title : 'Announcement',
-    description: announcement ? announcement.description : 'Important update from MERIT EDUCATION.',
+    description: announcement ? announcement.description : 'Important update from EasyEnglish.',
     canonicalPath: `/updates/${id}`,
   });
 

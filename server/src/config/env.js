@@ -62,7 +62,7 @@ export const env = {
   SMTP_SECURE: process.env.SMTP_SECURE === 'true',
   SMTP_USER: process.env.SMTP_USER || '',
   SMTP_PASS: process.env.SMTP_PASS || '',
-  SMTP_FROM: process.env.SMTP_FROM || 'Merit Education <no-reply@meriteducation.in>',
+  SMTP_FROM: process.env.SMTP_FROM || 'EasyEnglish <no-reply@easyenglish.in>',
   MAX_PDF_SIZE_MB: Number(process.env.MAX_PDF_SIZE_MB) || 20,
   MAX_IMAGE_SIZE_MB: Number(process.env.MAX_IMAGE_SIZE_MB) || 5,
   STORAGE_ROOT: storageRoot,

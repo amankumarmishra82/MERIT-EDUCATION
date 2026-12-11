@@ -18,7 +18,7 @@ export function LoginPage() {
 
   usePageMeta({
     title: 'Login',
-    description: 'Sign in to your MERIT EDUCATION student or administrator account.',
+    description: 'Sign in to your EasyEnglish student or administrator account.',
     canonicalPath: '/login',
   });
 
@@ -129,7 +129,7 @@ export function LoginPage() {
         </form>
 
         <p className="mt-6 text-center text-sm text-[#64748B]">
-          New to Merit Education?{' '}
+          New to EasyEnglish?{' '}
           <Link to="/signup" className="font-bold text-[#1D4ED8] hover:underline">
             Create a free student account
           </Link>

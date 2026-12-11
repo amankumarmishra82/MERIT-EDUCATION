@@ -16,7 +16,7 @@ function formatPublicMaterial(m) {
     pageCount: m.pageCount,
     fileSizeBytes: m.fileSizeBytes,
     status: m.status,
-    uploaderName: m.uploader?.fullName || 'Merit Education',
+    uploaderName: m.uploader?.fullName || 'EasyEnglish',
     downloadCount: m._count?.downloads ?? 0,
     createdAt: m.createdAt,
     updatedAt: m.updatedAt,

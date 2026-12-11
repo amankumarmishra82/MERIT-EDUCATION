@@ -9,7 +9,7 @@ export function TeacherPortrait({ photoUrl, teacherName = 'Naval Sir', className
       <div className={`overflow-hidden rounded-2xl border-4 border-white bg-white shadow-lg ${className}`}>
         <img
           src={photoUrl}
-          alt={`${teacherName} — Merit Education`}
+          alt={`${teacherName} — EasyEnglish`}
           onError={() => setImgError(true)}
           className="h-full w-full object-cover object-top"
         />
@@ -29,7 +29,7 @@ export function TeacherPortrait({ photoUrl, teacherName = 'Naval Sir', className
         Faculty Mentor
       </div>
       <p className="mt-2 font-heading text-xl font-bold text-white">{teacherName}</p>
-      <p className="mt-1 text-xs text-slate-200">MERIT EDUCATION</p>
+      <p className="mt-1 text-xs text-slate-200">EasyEnglish</p>
     </div>
   );
 }

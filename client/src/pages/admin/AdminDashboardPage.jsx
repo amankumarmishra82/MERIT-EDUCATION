@@ -21,7 +21,7 @@ export function AdminDashboardPage() {
 
   usePageMeta({
     title: 'Admin Dashboard',
-    description: 'Manage MERIT EDUCATION study PDFs, quizzes, students, and announcements.',
+    description: 'Manage EasyEnglish study PDFs, quizzes, students, and announcements.',
   });
 
   useEffect(() => {

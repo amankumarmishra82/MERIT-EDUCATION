@@ -12,7 +12,7 @@ export function ForgotPasswordPage() {
 
   usePageMeta({
     title: 'Forgot Password',
-    description: 'Reset your MERIT EDUCATION account password.',
+    description: 'Reset your EasyEnglish account password.',
     canonicalPath: '/forgot-password',
   });
 

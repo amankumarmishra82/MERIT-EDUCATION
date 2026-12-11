@@ -3,7 +3,7 @@ import { useEffect } from 'react';
 export function usePageMeta({ title, description, canonicalPath }) {
   useEffect(() => {
     if (title) {
-      document.title = title.includes('MERIT EDUCATION') ? title : `${title} | MERIT EDUCATION`;
+      document.title = title.includes('EasyEnglish') ? title : `${title} | EasyEnglish`;
     }
 
     if (description) {

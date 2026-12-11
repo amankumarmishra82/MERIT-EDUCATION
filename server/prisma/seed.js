@@ -26,12 +26,12 @@ const DEFAULT_CATEGORIES = [
 ];
 
 const DEFAULT_SETTINGS = {
-  instituteName: 'MERIT EDUCATION',
+  instituteName: 'EasyEnglish',
   tagline: 'Learn Today, Lead Tomorrow',
   teacherName: 'Naval Sir',
   teacherPhotoUrl: '',
   teacherIntro:
-    'Dedicated English educator at Merit Education, guiding students in spoken English, grammar foundations, vocabulary building, and confident communication.',
+    'Dedicated English educator at EasyEnglish, guiding students in spoken English, grammar foundations, vocabulary building, and confident communication.',
   teacherQualifications: '',
   teacherExperience: '',
   teacherPhilosophy:
@@ -39,13 +39,13 @@ const DEFAULT_SETTINGS = {
   teachingSubjects:
     'Spoken English, English Grammar, Vocabulary, Daily Use English Sentences, Reading Practice, Writing Practice, Pronunciation, Personality Development, Communication Skills',
   instituteIntro:
-    'MERIT EDUCATION is a dedicated English learning institute in Dumra, Sitamarhi, committed to providing free, structured, and accessible English study materials and interactive practice quizzes for learners.',
+    'EasyEnglish is a dedicated English learning institute in Dumra, Sitamarhi, committed to providing free, structured, and accessible English study materials and interactive practice quizzes for learners.',
   instituteMission:
     'To empower every student with free access to quality English grammar resources, practical vocabulary, and self-assessment quizzes without financial barriers.',
   address: 'Shanti Nagar, Dumra, Sitamarhi, Bihar, India. Near SBI Bank.',
   phone: '7323939353',
   whatsapp: '7323939353',
-  email: 'contact@meriteducation.in',
+  email: 'contact@easyenglish.in',
   mapUrl: 'https://www.google.com/maps/search/?api=1&query=Shanti+Nagar+Dumra+Sitamarhi+Bihar',
 };
 
@@ -57,7 +57,7 @@ async function createGeneratedPdf({ title, subtitle, lines, pageCount = 2 }) {
   for (let p = 1; p <= pageCount; p++) {
     const page = doc.addPage([595, 842]);
     page.drawRectangle({ x: 0, y: 760, width: 595, height: 82, color: rgb(0.06, 0.18, 0.35) });
-    page.drawText('MERIT EDUCATION — Learn Today, Lead Tomorrow', {
+    page.drawText('EasyEnglish — Learn Today, Lead Tomorrow', {
       x: 40,
       y: 805,
       size: 13,
@@ -115,12 +115,22 @@ async function seed() {
     });
   }
 
+  const LEGACY_VALUES = {
+    instituteName: 'MERIT EDUCATION',
+    teacherIntro:
+      'Dedicated English educator at Merit Education, guiding students in spoken English, grammar foundations, vocabulary building, and confident communication.',
+    instituteIntro:
+      'MERIT EDUCATION is a dedicated English learning institute in Dumra, Sitamarhi, committed to providing free, structured, and accessible English study materials and interactive practice quizzes for learners.',
+    email: 'contact@meriteducation.in',
+  };
+
   for (const [settingKey, settingValue] of Object.entries(DEFAULT_SETTINGS)) {
-    await prisma.siteSetting.upsert({
-      where: { settingKey },
-      update: {}, // preserve admin edits if already configured
-      create: { settingKey, settingValue },
-    });
+    const existing = await prisma.siteSetting.findUnique({ where: { settingKey } });
+    if (!existing) {
+      await prisma.siteSetting.create({ data: { settingKey, settingValue } });
+    } else if (LEGACY_VALUES[settingKey] && existing.settingValue === LEGACY_VALUES[settingKey]) {
+      await prisma.siteSetting.update({ where: { settingKey }, data: { settingValue } });
+    }
   }
 
   const adminUser = await prisma.user.findFirst({
@@ -143,7 +153,7 @@ async function seed() {
         {
           title: 'Free English Grammar & Spoken English Notes Now Available',
           description:
-            'Students can preview sample PDFs directly on Merit Education and register for a free account to download complete study materials.',
+            'Students can preview sample PDFs directly on EasyEnglish and register for a free account to download complete study materials.',
           isImportant: true,
           status: 'PUBLISHED',
           publishDate: new Date(),

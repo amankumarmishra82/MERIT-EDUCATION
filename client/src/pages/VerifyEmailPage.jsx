@@ -12,7 +12,7 @@ export function VerifyEmailPage() {
 
   usePageMeta({
     title: 'Verify Email',
-    description: 'Verify your MERIT EDUCATION student account email address.',
+    description: 'Verify your EasyEnglish student account email address.',
   });
 
   useEffect(() => {
