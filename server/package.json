@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "start:prod": "npx prisma migrate deploy && node prisma/seed.js && node src/server.js",
+    "start:prod": "npx prisma migrate deploy && node src/scripts/bootstrapProd.js && node prisma/seed.js && node src/server.js",
+    "postinstall": "prisma generate",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:deploy": "prisma migrate deploy",
