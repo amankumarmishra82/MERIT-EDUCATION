@@ -1,0 +1,239 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id                    Int            @id @default(autoincrement())
+  fullName              String
+  email                 String         @unique
+  passwordHash          String
+  role                  String         @default("STUDENT") // STUDENT | TEACHER_ADMIN | OWNER_ADMIN
+  emailVerified         Boolean        @default(false)
+  verificationTokenHash String?
+  verificationExpiresAt DateTime?
+  resetTokenHash        String?
+  resetTokenExpiresAt   DateTime?
+  phone                 String?
+  bio                   String?
+  isActive              Boolean        @default(true)
+  createdAt             DateTime       @default(now())
+  updatedAt             DateTime       @updatedAt
+
+  uploadedMaterials     Material[]     @relation("MaterialUploader")
+  createdAnnouncements  Announcement[] @relation("AnnouncementCreator")
+  createdQuizzes        Quiz[]         @relation("QuizCreator")
+  quizAttempts          QuizAttempt[]
+  bookmarks             Bookmark[]
+  downloads             Download[]
+
+  @@index([role])
+  @@index([createdAt])
+}
+
+model Category {
+  id          Int        @id @default(autoincrement())
+  name        String     @unique
+  slug        String     @unique
+  description String?
+  type        String     @default("BOTH") // MATERIAL | QUIZ | BOTH
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  materials   Material[]
+  quizzes     Quiz[]
+
+  @@index([type])
+}
+
+model Material {
+  id               Int        @id @default(autoincrement())
+  title            String
+  slug             String     @unique
+  description      String
+  categoryId       Int
+  thumbnailPath    String?
+  originalFilePath String
+  sampleFilePath   String?
+  pageCount        Int        @default(1)
+  fileSizeBytes    Int        @default(0)
+  status           String     @default("DRAFT") // DRAFT | PUBLISHED
+  uploadedBy       Int
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+
+  category         Category   @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  uploader         User       @relation("MaterialUploader", fields: [uploadedBy], references: [id], onDelete: Restrict)
+  bookmarks        Bookmark[]
+  downloads        Download[]
+
+  @@index([categoryId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Announcement {
+  id          Int       @id @default(autoincrement())
+  title       String
+  description String
+  isImportant Boolean   @default(false)
+  status      String    @default("DRAFT") // DRAFT | PUBLISHED
+  publishDate DateTime  @default(now())
+  expiryDate  DateTime?
+  createdBy   Int
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  creator     User      @relation("AnnouncementCreator", fields: [createdBy], references: [id], onDelete: Restrict)
+
+  @@index([status, publishDate])
+  @@index([isImportant])
+}
+
+model Quiz {
+  id                         Int           @id @default(autoincrement())
+  title                      String
+  description                String
+  categoryId                 Int
+  durationMinutes            Int           @default(15)
+  marksPerQuestion           Float         @default(1)
+  negativeMarks              Float         @default(0)
+  passingPercentage          Float         @default(40)
+  maxAttempts                Int           @default(3) // 0 means unlimited
+  shuffleQuestions           Boolean       @default(false)
+  shuffleOptions             Boolean       @default(false)
+  showAnswersAfterSubmission Boolean       @default(true)
+  status                     String        @default("DRAFT") // DRAFT | PUBLISHED
+  createdBy                  Int
+  createdAt                  DateTime      @default(now())
+  updatedAt                  DateTime      @updatedAt
+
+  category                   Category      @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  creator                    User          @relation("QuizCreator", fields: [createdBy], references: [id], onDelete: Restrict)
+  questions                  Question[]
+  attempts                   QuizAttempt[]
+
+  @@index([categoryId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+model Question {
+  id            Int          @id @default(autoincrement())
+  quizId        Int
+  questionText  String
+  imagePath     String?
+  explanation   String?
+  marks         Float        @default(1)
+  negativeMarks Float        @default(0)
+  position      Int          @default(1)
+
+  quiz          Quiz         @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  options       QuizOption[]
+  answers       QuizAnswer[]
+
+  @@index([quizId, position])
+}
+
+model QuizOption {
+  id         Int          @id @default(autoincrement())
+  questionId Int
+  optionText String
+  isCorrect  Boolean      @default(false)
+  position   Int          @default(1)
+
+  question   Question     @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  answers    QuizAnswer[]
+
+  @@index([questionId, position])
+}
+
+model QuizAttempt {
+  id                Int          @id @default(autoincrement())
+  quizId            Int
+  userId            Int
+  startedAt         DateTime     @default(now())
+  submittedAt       DateTime?
+  status            String       @default("IN_PROGRESS") // IN_PROGRESS | SUBMITTED | AUTO_SUBMITTED
+  score             Float        @default(0)
+  maxScore          Float        @default(0)
+  percentage        Float        @default(0)
+  correctCount      Int          @default(0)
+  incorrectCount    Int          @default(0)
+  unansweredCount   Int          @default(0)
+  timeTakenSeconds  Int          @default(0)
+  questionOrderJson String?
+
+  quiz              Quiz         @relation(fields: [quizId], references: [id], onDelete: Cascade)
+  user              User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  answers           QuizAnswer[]
+
+  @@index([quizId, userId])
+  @@index([userId, startedAt])
+  @@index([status])
+}
+
+model QuizAnswer {
+  id                Int         @id @default(autoincrement())
+  attemptId         Int
+  questionId        Int
+  selectedOptionId  Int?
+  isMarkedForReview Boolean     @default(false)
+  isCorrect         Boolean     @default(false)
+  marksAwarded      Float       @default(0)
+
+  attempt           QuizAttempt @relation(fields: [attemptId], references: [id], onDelete: Cascade)
+  question          Question    @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selectedOption    QuizOption? @relation(fields: [selectedOptionId], references: [id], onDelete: SetNull)
+
+  @@unique([attemptId, questionId])
+  @@index([attemptId])
+}
+
+model Bookmark {
+  id         Int      @id @default(autoincrement())
+  userId     Int
+  materialId Int
+  createdAt  DateTime @default(now())
+
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  material   Material @relation(fields: [materialId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, materialId])
+  @@index([userId])
+}
+
+model Download {
+  id           Int      @id @default(autoincrement())
+  userId       Int
+  materialId   Int
+  downloadedAt DateTime @default(now())
+
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  material     Material @relation(fields: [materialId], references: [id], onDelete: Cascade)
+
+  @@index([userId, downloadedAt])
+  @@index([materialId])
+}
+
+model SiteSetting {
+  id           Int      @id @default(autoincrement())
+  settingKey   String   @unique
+  settingValue String
+  updatedAt    DateTime @updatedAt
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  phone     String?
+  subject   String
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}

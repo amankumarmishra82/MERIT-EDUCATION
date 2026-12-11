@@ -1,0 +1,14 @@
+{
+  "name": "merit-education-root",
+  "version": "1.0.0",
+  "private": true,
+  "description": "MERIT EDUCATION - Free English Learning & Educational Resource Platform",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build:client": "npm --prefix client run build",
+    "prisma:migrate": "npm --prefix server run prisma:migrate",
+    "prisma:seed": "npm --prefix server run seed",
+    "init-admins": "npm --prefix server run init-admins"
+  }
+}

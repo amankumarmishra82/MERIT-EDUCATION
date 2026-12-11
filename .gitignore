@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build outputs
+client/dist/
+dist/
+build/
+
+# Environment & secrets
+.env
+.env.local
+.env.production
+server/.env
+client/.env
+
+# SQLite databases & backups
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+server/prisma/*.db
+server/prisma/*.db-journal
+backups/
+
+# Private & uploaded runtime storage
+server/storage/private/*
+!server/storage/private/.gitkeep
+server/storage/public/samples/*
+!server/storage/public/samples/.gitkeep
+server/storage/public/thumbnails/*
+!server/storage/public/thumbnails/.gitkeep
+server/storage/public/uploads/*
+!server/storage/public/uploads/.gitkeep
+
+# Logs & OS files
+logs/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
